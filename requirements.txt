@@ -1,0 +1,8 @@
+numpy
+matplotlib
+pandas
+scipy
+jupyter
+ipykernel
+scikit-learn
+pillow
