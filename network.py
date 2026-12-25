@@ -1,6 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
-
+import random 
 def loss(a, y):
     return np.mean((a - y) ** 2)
 
@@ -107,7 +107,12 @@ def train(sizes, x, y, learning_rate, rng, iterations):
 print()
 layer_sizes = [2, 8, 8, 2]
 learning_rate = 0.01
-for seed in [1, 42, 67]:
+
+seed_picker = np.random.default_rng()                 
+seeds = seed_picker.integers(0, 100, size=3)      
+print("Seeds used:", seeds)
+# seeds = [1,42,67]
+for seed in seeds:
     rng = np.random.default_rng(seed)
     losses, output = train(layer_sizes, x, y, learning_rate, rng, iterations=1000)
 
